@@ -42,10 +42,23 @@ def mergeSort(list_to_sort_by_merge):
 import matplotlib.pyplot as plt
 
 my_list = [54, 26, 93, 17, 77, 31, 44, 55, 20]
-x = range(len(my_list))
-plt.plot(x, my_list)
-plt.show()
+unsorted_list = my_list.copy()
+
 mergeSort(my_list)
-x = range(len(my_list))
-plt.plot(x, my_list)
+
+indices = range(len(my_list))
+
+fig, axes = plt.subplots(1, 2, figsize=(10, 4), sharey=True)
+
+axes[0].bar(indices, unsorted_list)
+axes[0].set_title("Vor dem Sortieren")
+axes[0].set_xlabel("Index")
+axes[0].set_ylabel("Wert")
+
+axes[1].bar(indices, my_list)
+axes[1].set_title("Nach dem Sortieren")
+axes[1].set_xlabel("Index")
+
+fig.suptitle("Merge Sort: Vergleich vor und nach dem Sortieren")
+plt.tight_layout()
 plt.show()
